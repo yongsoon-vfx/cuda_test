@@ -1,5 +1,5 @@
 # ./clean.ps1
-# mkdir build
+mkdir build
 cd build
 cmake ..
 cmake --build . --target clean

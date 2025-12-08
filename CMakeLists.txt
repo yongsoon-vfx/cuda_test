@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.18)
-project(CudaAddOne LANGUAGES CXX CUDA)
+project(CudaMixbox LANGUAGES CXX CUDA)
 include_directories( "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/include")
+include_directories( "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.1/include")
 
 # 1. Set the C++ Standard (e.g., C++17)
 set(CMAKE_CXX_STANDARD 17)
@@ -14,11 +15,17 @@ set(CMAKE_CUDA_STANDARD_REQUIRED ON)
 # but good to be explicit for distribution). 'native' targets your current GPU.
 set(CMAKE_CUDA_ARCHITECTURES native)
 
+# Set MSVC's runtime library flags for all targets in the project
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreadedDebugDLL" CACHE STRING "MSVC runtime library" FORCE)
+# Use MultiThreadedDebug (i.e. /MTd) if you prefer static linking
+
+
 # 3. Define the executable and its sources
 # Note: We list both the .cpp and .cu files here.
-add_executable(add_one
+add_executable(cuda_test_app
     main.cpp
     kernels.cu
+        dep/mixbox.cpp
 )
 
 # 4. Link specific CUDA libraries if needed (optional for basic runtime)
